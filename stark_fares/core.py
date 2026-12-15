@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 BASE_FARE_CENTS = 125
 PER_MINUTE_CENTS = 15
@@ -16,6 +16,6 @@ def daily_total_cents(ride_minutes):
 
 
 def receipt_line(minutes, when=None):
-    when = when or datetime.now(UTC)
+    when = when or datetime.now(timezone.utc)
     dollars = ride_fare_cents(minutes) / 100
     return f"{when:%Y-%m-%d %H:%M} UTC  {minutes} min  ${dollars:.2f}"
